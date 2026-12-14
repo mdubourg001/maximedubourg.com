@@ -1,8 +1,8 @@
 ---
 title: "Vibe-training a small open-weight model to write regular expressions"
 description: "How I post-trained Qwen3-1.7B with SFT and LoRA on a MacBook to turn plain English into JS regular expressions, and ran it in the browser."
-date: 11/17/2026
-status: draft
+date: 12/14/2026
+canonical: https://medium.com/ekino-france/vibe-training-a-small-open-weight-model-to-write-regular-expressions-c7224472d685
 tocDepth: 2
 ---
 
