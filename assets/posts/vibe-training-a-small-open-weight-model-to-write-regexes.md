@@ -143,7 +143,7 @@ For a narrow post-training task done with LoRA on a small (~1B parameters) model
 
 #### Examples must be verified
 
-As explained further, most post-training techniques rely on imitation, and as **models imitate mistakes just as faithfully as good answers**, a wrong example is worse than one less example. This is why I wanted to make sure that my _"input -> output"_ pairs were valid. _How_ to validate is really dependent on the problem you're trying to tackle, but in my case of generating regular expressions, this is pretty straightforward:
+As explained further below, most post-training techniques rely on imitation, and as **models imitate mistakes just as faithfully as good answers**, a wrong example is worse than one less example. This is why I wanted to make sure that my _"input -> output"_ pairs were valid. _How_ to validate is really dependent on the problem you're trying to tackle, but in my case of generating regular expressions, this is pretty straightforward:
 
 For each example, **I just kept two lists of strings next to the description and the expected regex: `should_match` and `should_not_match`**
 
