@@ -93,6 +93,12 @@
               ><span>living document</span></span
             >
             <span
+              if="!post.metadata.living"
+              eval:data-new-until="new Date(post.metadata.date).getTime() + 14 * 24 * 60 * 60 * 1000"
+              class="hidden py-1 px-2 ml-2 text-xs font-bold text-white bg-red-600 whitespace-nowrap -skew-x-3"
+              >new</span
+            >
+            <span
               if="post.metadata.status === 'draft'"
               class="inline-block py-1 px-2 ml-2 text-xs font-bold text-black bg-blue-300 whitespace-nowrap -skew-x-3"
               >draft</span
@@ -101,6 +107,15 @@
         </ul>
       </section>
     </main>
+
+    <script>
+      // computed client-side so the badge expires without needing a rebuild
+      for (const badge of document.querySelectorAll("[data-new-until]")) {
+        if (Date.now() < Number(badge.dataset.newUntil)) {
+          badge.classList.replace("hidden", "inline-block");
+        }
+      }
+    </script>
 
     <analytics disabled="mode === 'development'"></analytics>
   </body>
